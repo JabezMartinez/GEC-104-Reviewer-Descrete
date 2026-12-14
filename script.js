@@ -85,10 +85,69 @@ const PF=[
 [["Why an Euler circuit needs every degree even","If a connected graph has an Euler circuit, every vertex has even degree.",["Suppose an Euler circuit exists. It uses every edge exactly once.","Each time the circuit passes through a vertex, it arrives on one edge and leaves on a different edge.","So the edges at a vertex are used in arrive/leave pairs. At the start vertex, the first departure pairs with the final return.","Each edge is used once, so deg(v) = 2 × (number of visits to v), which is even. ∎"]],
 ["Why an Euler path has exactly two odd vertices","If a connected graph has an Euler path that is not a circuit, exactly two vertices have odd degree: the start and the end.",["Every vertex in the middle of the path is entered and left equally often, so its degree is even.","The start vertex has one departure with no matching arrival, so its degree is odd.","The end vertex has one arrival with no matching departure, so its degree is odd.","Hence exactly two odd vertices, and the path starts at one and ends at the other. ∎"]]]
 ];
+D.push({n:"MAT 104 Final (Dec 2026)",exam:[
+["1 (5 pts). Let n = 8424. (a) Prime factorization of n. (b) Of n². (c) Least positive m so that 8424·m is a perfect square.",[
+"8424 = 2·4212 = 2·2·2106 = 2·2·2·1053, and 1053 = 81·13.",
+"(a) n = 2³·3⁴·13",
+"(b) Double every exponent: n² = 2⁶·3⁸·13²",
+"(c) A square needs all even exponents. 2 and 13 have odd exponents, so m = 2·13 = 26. Check: 8424·26 = 219,024 = 468²."]],
+["2 (8 pts). Find ⌊x⌋ and ⌈x⌉ for: (a) 37.999 (b) 17/4 (c) −14.00001 (d) −32/5.",[
+"(a) 37 ≤ 37.999 ≤ 38, so ⌊x⌋ = 37 and ⌈x⌉ = 38.",
+"(b) 17/4 = 4.25, so ⌊x⌋ = 4 and ⌈x⌉ = 5.",
+"(c) −15 ≤ −14.00001 ≤ −14, so ⌊x⌋ = −15 and ⌈x⌉ = −14.",
+"(d) −32/5 = −6.4, so ⌊x⌋ = −7 and ⌈x⌉ = −6."]],
+["3 (4 pts). Using (n + ⌊(n−1)/4⌋ − ⌊(n−1)/100⌋ + ⌊(n−1)/400⌋) mod 7, with 0 = Sunday, find the day of January 1 of (a) 2027 (b) 2030.",[
+"(a) n = 2027: ⌊2026/4⌋ = 506, ⌊2026/100⌋ = 20, ⌊2026/400⌋ = 5.",
+"2027 + 506 − 20 + 5 = 2518 = 7·359 + 5. Remainder 5, so Friday.",
+"(b) n = 2030: ⌊2029/4⌋ = 507, ⌊2029/100⌋ = 20, ⌊2029/400⌋ = 5.",
+"2030 + 507 − 20 + 5 = 2522 = 7·360 + 2. Remainder 2, so Tuesday."]],
+["4 (4 pts). Using the formula in number 3, what day is December 14, 2027?",[
+"From 3(a), January 1, 2027 is day 5 (Friday).",
+"Days from Jan 1 to Dec 14: Jan to Nov has 334 days (2027 is not a leap year), plus 13, gives 347.",
+"347 = 7·49 + 4.",
+"(5 + 4) mod 7 = 2, so Tuesday."]],
+["5a (6 pts for 5a and 5b). Prove by contradiction: for every integer n, if n² is even then n is even.",[
+"Suppose not: there is an integer n such that n² is even and n is odd.",
+"Since n is odd, n = 2k + 1 for some integer k.",
+"n² = 4k² + 4k + 1 = 2(2k² + 2k) + 1.",
+"2k² + 2k is an integer, so n² is odd. This contradicts that n² is even.",
+"Therefore, if n² is even then n is even. ∎"]],
+["5b. Prove the same statement by contraposition.",[
+"Contrapositive: for every integer n, if n is odd then n² is odd.",
+"Let n be any odd integer. Then n = 2k + 1 for some integer k.",
+"n² = (2k + 1)² = 2(2k² + 2k) + 1.",
+"2k² + 2k is an integer, so n² is odd.",
+"The contrapositive is true, so the original statement is true. ∎"]],
+["6 (5 pts). Prove that √2 is irrational.",[
+"Suppose not: √2 is rational. Then √2 = a/b, where a and b are integers, b ≠ 0, with no common factor other than 1.",
+"Squaring gives a² = 2b², so a² is even, and therefore a is even (number 5).",
+"Write a = 2k. Then 4k² = 2b², so b² = 2k².",
+"So b² is even, and therefore b is even.",
+"Then 2 divides both a and b, contradicting that they have no common factor. Hence √2 is irrational. ∎"]],
+["7a (10 pts for 7a and 7b). For any integer a and prime p, if p | a then p ∤ (a + 1).",[
+"Suppose not: p | a and p | (a + 1).",
+"Then a = pr and a + 1 = ps for some integers r and s.",
+"1 = (a + 1) − a = ps − pr = p(s − r).",
+"s − r is an integer, so p | 1, which forces p = 1 or p = −1.",
+"This contradicts that p is prime (p > 1). Hence p ∤ (a + 1). ∎"]],
+["7b. Prove that the set of prime numbers is infinite.",[
+"Suppose not: there are finitely many primes p₁, p₂, …, pₖ.",
+"Let N = p₁·p₂···pₖ + 1. Since N > 1, some prime q divides N.",
+"q must be one of the listed primes, so q divides p₁·p₂···pₖ.",
+"By 7a, q does not divide p₁·p₂···pₖ + 1 = N.",
+"So q | N and q ∤ N, a contradiction. Hence there are infinitely many primes. ∎"]]],
+qs:[
+{t:"Compute",q:"What is the least positive m so that 360·m is a perfect square?",o:["10","2","5","360"],a:0,w:"360 = 2³·3²·5. The odd exponents are on 2 and 5, so m = 10."},
+{t:"Compute",q:"Find ⌊−23/4⌋ and ⌈−23/4⌉.",o:["−6 and −5","−5 and −6","−6 and −6","5 and 6"],a:0,w:"−23/4 = −5.75, between −6 and −5."},
+{t:"Compute",q:"What day is January 1, 2028?",o:["Saturday","Friday","Sunday","Monday"],a:0,w:"2028 + 506 − 20 + 5 = 2519, and 2519 mod 7 = 6."},
+{t:"Application",q:"What day is December 25, 2027?",o:["Saturday","Friday","Sunday","Tuesday"],a:0,w:"358 days after Friday, Jan 1. 358 mod 7 = 1, so Saturday."},
+{t:"Identify",q:"Contrapositive of: if n² is odd, then n is odd.",o:["If n is even, then n² is even.","If n is odd, then n² is odd.","If n² is even, then n is even.","If n is even, then n² is odd."],a:0,w:"Negate both parts and swap them."}]});
+function examHTML(d){return `<section><h2>Exam questions</h2><p>Front page only. Try each on paper, then open the solution.</p>${d.exam.map(e=>`<div class="box q"><p>${e[0]}</p><details class="pf"><summary>Show solution</summary><ol>${e[1].map(x=>`<li>${x}</li>`).join('')}</ol></details></div>`).join('')}</section><section><h2>Practice with new numbers</h2><div class="bar"><button id="rs">Reshuffle</button><span class="score" id="sc" aria-live="polite"></span></div><div id="qs"></div></section>`}
 const nav=document.getElementById('nav'),main=document.getElementById('main');let cur=0,filter='All';
 const esc=s=>s;function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 D.forEach((d,i)=>{const b=document.createElement('button');b.textContent=d.n;b.setAttribute('role','tab');b.onclick=()=>{cur=i;filter='All';render()};nav.appendChild(b)});
 function render(){[...nav.children].forEach((b,i)=>b.setAttribute('aria-selected',i==cur));const d=D[cur];
+if(d.exam){main.innerHTML=examHTML(d);document.getElementById('rs').onclick=quiz;quiz();return}
 main.innerHTML=`${d.law?lawHTML():''}<section><h2>Summary</h2><div class="box"><ul>${d.sum.map(s=>`<li>${s}</li>`).join('')}</ul></div></section>
 <section><h2>Formulas with solved examples</h2><div class="f">${d.fm.map((f,i)=>`<div><small>${f[0]}</small><b>${f[1]}</b>${EX[cur]&&EX[cur][i]?`<details open><summary>Solved example</summary><div class="sol">${EX[cur][i]}</div></details>`:''}</div>`).join('')}</div></section>
 <section><h2>Proofs</h2>${(PF[cur]||[]).map(p=>`<details class="box pf" open><summary>${p[0]}</summary><p><b>Claim:</b> ${p[1]}</p><ol>${p[2].map(s=>`<li>${s}</li>`).join('')}</ol></details>`).join('')}</section><section><h2>Question types here</h2><div class="box tips">${d.tips.map(t=>`<div><span class="tag t-${t[0]}">${t[0]}</span>${t[1]}</div>`).join('')}<p style="margin:.6rem 0 0;color:var(--mute)">${[...new Set(d.qs.map(q=>q.t))].map(t=>`<b>${t}</b>: ${TYPES[t]}`).join(' ')}</p></div></section>
